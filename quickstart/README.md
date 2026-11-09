@@ -50,6 +50,12 @@ deploy stops when you press Enter, or after 30 minutes. You are charged for
 the time it ran, rounded up to 10 minutes. The file is removed when the script
 exits.
 
+To test without the key upload, run `uv run provider.py serve --dev`. The
+gateway chooses the secret seed and the GPU generates the evaluation keys, so
+Belfort can decrypt everything the deploy serves. Never send real data to it.
+Once the deploy is ready, the script writes the token to `.client-token` and
+the seed to the `.secret-seed-...` file that `client.py` reads.
+
 ## 4. Run the end client
 
 Run the end client in a second terminal, in the same directory:
