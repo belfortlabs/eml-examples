@@ -2,7 +2,7 @@
 #map1 = affine_map<(d0, d1) -> (d1)>
 #map2 = affine_map<(d0) -> (d0)>
 module {
-  func.func @mlp(%arg0: tensor<1x1x28x28xf32> {secret.secret}) -> tensor<1x10xf32> {
+  func.func @mlp(%arg0: tensor<1x1x28x28xf32> {mlir.user = {secret.secret}}) -> tensor<1x10xf32> {
     %cst = arith.constant 0.000000e+00 : f32
     %cst_0 = arith.constant 1.000000e+00 : f32
     %cst_1 = arith.constant dense_resource<torch_tensor_10_torch.float32> : tensor<10xf32>
@@ -32,18 +32,18 @@ module {
       linalg.yield %30 : f32
     } -> tensor<1x128xf32>
     %5 = tensor.empty() : tensor<128xf32>
-    %6 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%cst_12 : tensor<128xf32>) outs(%5 : tensor<128xf32>) {
+    %6 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%cst_12 : tensor<128xf32>) outs(%5 : tensor<128xf32>) attrs =  {mlir.user = [{domain_lower = 6.569700e+00 : f64, domain_upper = 1.960980e+01 : f64}]} {
     ^bb0(%in: f32, %out: f32):
       %30 = arith.truncf %cst_11 : f64 to f32
       %31 = arith.addf %in, %30 : f32
       linalg.yield %31 : f32
     } -> tensor<128xf32>
-    %7 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%6 : tensor<128xf32>) outs(%5 : tensor<128xf32>) attrs =  {domain_lower = 6.569700e+00 : f64, domain_upper = 1.960980e+01 : f64} {
+    %7 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%6 : tensor<128xf32>) outs(%5 : tensor<128xf32>) attrs =  {mlir.user = [{domain_lower = 2.563100e+00 : f64, domain_upper = 4.428300e+00 : f64}]} {
     ^bb0(%in: f32, %out: f32):
       %30 = math.sqrt %in : f32
       linalg.yield %30 : f32
     } -> tensor<128xf32>
-    %8 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%7 : tensor<128xf32>) outs(%5 : tensor<128xf32>) attrs =  {domain_lower = 2.563100e+00 : f64, domain_upper = 4.428300e+00 : f64} {
+    %8 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%7 : tensor<128xf32>) outs(%5 : tensor<128xf32>) {
     ^bb0(%in: f32, %out: f32):
       %30 = arith.cmpf one, %in, %cst : f32
       cf.assert %30, "unimplemented: tensor with zero element"
@@ -83,18 +83,18 @@ module {
       %30 = arith.addf %in, %in_18 : f32
       linalg.yield %30 : f32
     } -> tensor<1x128xf32>
-    %17 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%cst_5 : tensor<128xf32>) outs(%5 : tensor<128xf32>) {
+    %17 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%cst_5 : tensor<128xf32>) outs(%5 : tensor<128xf32>) attrs =  {mlir.user = [{domain_lower = 2.051500e+00 : f64, domain_upper = 5.427000e+00 : f64}]} {
     ^bb0(%in: f32, %out: f32):
       %30 = arith.truncf %cst_11 : f64 to f32
       %31 = arith.addf %in, %30 : f32
       linalg.yield %31 : f32
     } -> tensor<128xf32>
-    %18 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%17 : tensor<128xf32>) outs(%5 : tensor<128xf32>) attrs =  {domain_lower = 2.051500e+00 : f64, domain_upper = 5.427000e+00 : f64} {
+    %18 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%17 : tensor<128xf32>) outs(%5 : tensor<128xf32>) attrs =  {mlir.user = [{domain_lower = 1.432300e+00 : f64, domain_upper = 2.329600e+00 : f64}]} {
     ^bb0(%in: f32, %out: f32):
       %30 = math.sqrt %in : f32
       linalg.yield %30 : f32
     } -> tensor<128xf32>
-    %19 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%18 : tensor<128xf32>) outs(%5 : tensor<128xf32>) attrs =  {domain_lower = 1.432300e+00 : f64, domain_upper = 2.329600e+00 : f64} {
+    %19 = linalg.generic {indexing_maps = [#map2, #map2], iterator_types = ["parallel"]} ins(%18 : tensor<128xf32>) outs(%5 : tensor<128xf32>) {
     ^bb0(%in: f32, %out: f32):
       %30 = arith.cmpf one, %in, %cst : f32
       cf.assert %30, "unimplemented: tensor with zero element"
